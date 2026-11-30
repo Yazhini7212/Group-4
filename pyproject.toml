@@ -27,6 +27,8 @@ dependencies = [
 [project.optional-dependencies]
 # Everything needed to run the notebooks in VS Code or JupyterLab.
 notebook = ["ipykernel>=6.25", "ipywidgets>=8.0"]
+# Running the tests:  pip install -e .[dev]  then  python -m pytest tests
+dev = ["pytest>=7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
