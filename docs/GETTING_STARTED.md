@@ -248,11 +248,18 @@ Only the person who downloads the data needs this (see 5.1).
    Our download code passes the token on automatically, so the job needs no extra step.
 3. Accept the RSNA rules once:
    https://www.kaggle.com/competitions/rsna-pneumonia-detection-challenge/rules
-4. Start the download as a **job**. It takes hours and runs even when you close VS Code:
+4. Check everything first (environment, token, RSNA rules, free space, and whether compute
+   nodes can reach Kaggle). It changes nothing:
    ```bash
-   sbatch scripts/hpc/download.sbatch
+   bash scripts/hpc/preflight.sh
+   ```
+   Then start the download as **jobs**, one per collection, running in parallel. They take hours
+   and keep running when you close VS Code. A 100-image cache test is queued to start after them:
+   ```bash
+   bash scripts/hpc/submit_downloads.sh
    squeue --me              # PD = waiting, R = running, gone = finished
    ```
+   (One job for everything also works: `sbatch scripts/hpc/download.sbatch`.)
    Its output is written to the `logs/` folder. Open the file in VS Code to read it.
    If the log shows a **connection error**, the compute nodes can't reach Kaggle. Tell the
    group, and we'll download from a login node instead, one collection at a time.

@@ -11,10 +11,12 @@
 #SBATCH --mem-per-cpu=2G
 ##SBATCH --account=<project-id>     # only if you were given a project; otherwise leave disabled
 
-set -e
 module load Python
-source "${CHEST_OVERLAP_VENV:-$HOME/venvs/chest_overlap}/bin/activate"
+source "${CHEST_OVERLAP_VENV:-$HOME/venvs/chest_overlap}/bin/activate" || exit 1
 
 if [ $# -eq 0 ]; then set -- all; fi    # no arguments = all collections
-python scripts/prepare_data.py download "$@"
-python scripts/prepare_data.py index "$@"
+# Index even if one collection failed to download, so the others are usable;
+# the job still ends as FAILED if either step failed.
+python scripts/prepare_data.py download "$@"; dl=$?
+python scripts/prepare_data.py index "$@"; ix=$?
+exit $(( dl || ix ))
