@@ -104,6 +104,15 @@ No disease label is copied into the index, since the project does not use any.
    aspect ratio kept, never enlarged.
 3. Save as lossless 8-bit PNG.
 
+## Controls and calibration
+
+Positive/negative control pairs and threshold calibration for every matching method:
+see [docs/CONTROLS.md](docs/CONTROLS.md).
+
+```bash
+python scripts/build_controls.py --sample data/sample/kermany_100 --demo --preview
+```
+
 ## Command-line reference
 
 ```bash
